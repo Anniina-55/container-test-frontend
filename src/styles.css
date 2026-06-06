@@ -1,0 +1,27 @@
+
+.box {
+    width: min(80vw);
+    height: 25rem;
+    background-color:rgb(216, 253, 235);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 1rem;
+    border-radius: 10px;
+    color: var(--text-h);
+}
+.icon {
+    margin-bottom: 4rem;
+    width: 250px;
+    height: auto;
+    filter: drop-shadow(2px 8px 20px rgba(101, 212, 161, 0.3));
+}
+
+.quotes {
+    font-style: italic;
+    background: color-mix(in srgb, var(--accent-bg) 60%, transparent);
+    padding: 1rem;
+    border-radius: 8px;
+}
