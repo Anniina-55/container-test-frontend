@@ -1,3 +1,31 @@
+## Simple frontend React app for containerization testing 
+
+This is a simple React application that fetches quotes from a backend API and displays them in the UI.
+
+### Features
+- Fetches quotes from a backend REST API
+- Displays random quotes
+
+### Prerequisites
+Before running this project, make sure you have installed:
+- Node.js (>= 18)
+- npm (or yarn)
+- A running backend API that provides quotes
+
+### Installation and configuration
+
+Clone the repository:
+```bash
+git clone https://github.com/Anniina-55/container-test-frontend.git
+cd container-test-frontend
+npm install
+```
+Create .env file in the project root with VITE_API_URL (your backend API endpoint) 
+
+### Overview
+<img width="700" height="auto" alt="app-UI" src="https://github.com/user-attachments/assets/956fddf9-73ea-4e10-a9f1-9641e5fbd924" />
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
