@@ -1,7 +1,7 @@
 
 .box {
     width: min(80vw);
-    height: 25rem;
+    height: auto;
     background-color:rgb(216, 253, 235);
     border: 1px solid var(--accent-border);
     display: flex;
@@ -14,7 +14,7 @@
 }
 .icon {
     margin-bottom: 4rem;
-    width: 250px;
+    width: 300px;
     height: auto;
     filter: drop-shadow(2px 8px 20px rgba(101, 212, 161, 0.3));
 }
@@ -24,4 +24,39 @@
     background: color-mix(in srgb, var(--accent-bg) 60%, transparent);
     padding: 1rem;
     border-radius: 8px;
+}
+.quote-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.quote-form textarea {
+    width: 28rem;
+    max-width: 100%;
+    min-height: 5rem;
+
+    padding: 0.8rem 1rem;
+
+    background: color-mix(in srgb, white 70%, var(--accent-bg));
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+
+    color: var(--text-h);
+    font: inherit;
+
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quote-form textarea::placeholder {
+    color: rgb(90, 120, 105);
+}
+
+.quote-form textarea:focus {
+    outline: none;
+    border-color: rgb(72, 176, 126);
+    box-shadow: 0 0 0 3px rgba(101, 212, 161, 0.25);
 }

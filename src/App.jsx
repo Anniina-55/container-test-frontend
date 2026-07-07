@@ -2,14 +2,17 @@ import { useState } from 'react'
 import './App.css'
 import './styles.css'
 import MyElement from './components/MyElement';
+import { getQuote, createQuote } from "./API/quotes";
 
 function App() {
   const [text, setText] = useState("");
+  const [newQuote, setNewQuote] = useState("");
+  const [error, setError] = useState("");
 
   const fetchText = async () => {
     try {
-      const res = await fetch("/api/message");
-      const data = await res.json();
+      setError("");
+      const data = await getQuote();
       setText(data.text);
 
       setTimeout(() => {
@@ -18,8 +21,27 @@ function App() {
       
     } catch (error) {
       console.error("Fetch failed:", error);
+      setError("Sorry, can't fetch quotes right now")	
     }
   };
+
+  const postQuote = async () => {
+    try {
+      setError("");
+      const data = await createQuote(newQuote);
+      console.log("Created:", data);
+      setNewQuote("New quote successfully added!");
+
+      setTimeout(() => {
+        setNewQuote("");
+      }, 5000);
+
+    } catch (error) {
+      console.error("POST failed:", error);
+      setError("Error creating new quote")
+    }
+  };
+
 
   return (
     <>
@@ -36,7 +58,28 @@ function App() {
             >
               Fetch quote from backend
             </button>
+	    {error && <p className="error">{error}</p>}
             {text && <p className="quotes">{text}</p>}
+            
+
+            <h3>Add new quote</h3>
+            <div className="quote-form">
+              <textarea
+                value={newQuote}
+		onChange={(e) => setNewQuote(e.target.value)}
+		placeholder="Write a new quote..."
+	      />
+
+              <button
+                type="button"
+		className="button"
+		onClick={postQuote}	      
+              >
+                Add quote
+              </button>
+             </div>
+
+              {error && <p className="error">{error}</p>}
 
           </MyElement>
        
